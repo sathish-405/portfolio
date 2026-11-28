@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sathish S | Java &amp; SQL Developer</title>
+<meta name="description" content="Portfolio of Sathish S, B.Sc. Computer Science graduate: Java Developer, SQL Developer and Manual Software Tester.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#6F4E37; --card:#5A3F2C; --ink:#F4F2EF; --muted:#DAD4DE;
+  --accent:#E5E4E2; --rose:#E6E6FA; --accent-soft:rgba(230,230,250,.16); --line:rgba(229,228,226,.28);
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:radial-gradient(900px 600px at 0% 0%,rgba(230,230,250,.22),transparent 60%),radial-gradient(800px 600px at 100% 100%,rgba(40,26,17,.55),transparent 65%),var(--paper);background-attachment:fixed;color:var(--ink);line-height:1.65;font-size:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(90,63,44,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px;flex-wrap:wrap;padding:8px 0}
+.brand{font-family:var(--display);font-weight:800;text-decoration:none;font-size:1.15rem}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.98rem}
+nav ul a:hover{color:var(--rose)}
+
+/* hero */
+#home{padding:72px 0 64px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero p.hi{color:var(--muted);margin-bottom:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,9vw,5.6rem);line-height:.98;letter-spacing:-.03em}
+h2.role{font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--rose);margin:16px 0 18px;text-shadow:0 0 18px rgba(230,230,250,.25)}
+.hero .lead{max-width:34em;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid var(--accent)}
+.btn.primary{background:linear-gradient(90deg,#E6E6FA,#E5E4E2);border-color:transparent;color:#3A271B}
+.btn.primary:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(230,230,250,.4)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft);border-color:var(--rose);color:#fff}
+.photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--card);box-shadow:0 0 0 3px var(--rose),0 0 40px rgba(230,230,250,.35),0 18px 60px rgba(40,26,17,.5)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+h3.title{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.02em;margin-bottom:24px}
+#about p{max-width:40em;margin-bottom:14px;color:var(--muted)}
+#about p:first-of-type{color:var(--ink)}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.skill-groups h4{font-family:var(--display);font-size:1.05rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{background:var(--accent-soft);color:#F1EFFF;border:1px solid rgba(230,230,250,.4);padding:4px 14px;border-radius:999px;font-size:.95rem;font-weight:600}
+
+/* projects */
+.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;margin-bottom:24px}
+.project h4{font-family:var(--display);font-size:1.45rem;line-height:1.25;margin-bottom:10px}
+.project p{color:var(--muted);margin-bottom:14px}
+.project h5{font-size:1rem;margin-bottom:6px}
+.project ul{padding-left:20px;margin-bottom:18px;color:var(--muted)}
+.project li{margin-bottom:4px}
+.stack{font-size:.95rem;color:#F1EFFF;font-weight:600;margin-bottom:16px}
+.project a.link{color:var(--rose);font-weight:600}
+
+/* education */
+.edu{border-left:4px solid var(--rose);padding-left:20px;margin-bottom:22px}
+.edu h4{font-family:var(--display);font-size:1.2rem}
+.edu p{color:var(--muted)}
+
+/* contact */
+#contact p.intro{margin-bottom:20px;color:var(--muted)}
+.contact-list{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.contact-list a{display:inline-block;padding:10px 20px;border:2px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+.contact-list a:hover{border-color:var(--rose);color:var(--rose);box-shadow:0 0 18px rgba(230,230,250,.3)}
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:left}
+  .photo{order:-1;justify-self:start;width:200px}
+  #home{padding-top:40px}
+  .project{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ach{padding-left:20px;color:var(--muted);max-width:40em}.ach li{margin-bottom:6px}.ach-t{font-family:var(--display);font-size:1.15rem;margin:26px 0 10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#home">Sathish S</a>
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <p class="hi">Hello, I'm</p>
+      <h1>Sathish S</h1>
+      <h2 class="role">Java Developer | SQL Developer | Manual Software Tester</h2>
+      <p class="lead">B.Sc. Computer Science graduate from Ariyalur, Tamil Nadu, with strong practical skills in Core Java, Oracle SQL and manual testing. Open to relocation.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn ghost" href="Sathish_S_Resume_.pdf" download>Download Resume</a>
+        <a class="btn ghost" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="photo"><img src="Sathish.jpeg" alt="Portrait of Sathish S" width="640" height="640"></div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <h3 class="title">About Me</h3>
+    <p>I'm a B.Sc. Computer Science graduate (2026) with strong knowledge of object-oriented programming in Java, writing and tuning Oracle SQL queries, and testing software across the full STLC.</p>
+    <p>I like building small tools that solve real problems, from an automated photo-sharing system used at live events to a machine learning model that detects fake news. I'm a quick learner who pays attention to detail.</p>
+    <p>I'm looking for an entry-level role in Java development, database development or software testing.</p>
+    <h4 class="ach-t">Achievements</h4>
+    <ul class="ach">
+      <li>Independently designed and built an AI-based Fake News Detection project.</li>
+      <li>Developed Snap Event, an automation utility used at real events.</li>
+      <li>Represented the college cricket team and won the CSK Tournament Trophy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h3 class="title">Skills</h3>
+    <div class="skill-groups"><div><h4>Languages</h4><ul class="chips"><li>Java</li><li>SQL</li><li>PL/SQL (basics)</li><li>Python</li></ul></div><div><h4>Core Java</h4><ul class="chips"><li>OOPs</li><li>Collections Framework</li><li>Exception Handling</li><li>Interfaces &amp; Abstract Classes</li><li>File Operations</li></ul></div><div><h4>Oracle SQL</h4><ul class="chips"><li>DDL / DML / DCL / TCL</li><li>Joins &amp; Subqueries</li><li>Analytical Functions</li><li>Views &amp; Indexes</li><li>Partitioning</li><li>SQL*Loader</li></ul></div><div><h4>Manual Testing</h4><ul class="chips"><li>SDLC &amp; STLC</li><li>Test Case Design</li><li>Defect Reporting</li><li>Regression / Smoke / Sanity</li><li>Agile &amp; Waterfall</li></ul></div><div><h4>Tools</h4><ul class="chips"><li>Oracle SQL Developer</li><li>Eclipse</li><li>VS Code</li><li>MS Office</li></ul></div><div><h4>Additional</h4><ul class="chips"><li>Machine Learning Basics</li><li>NLP</li><li>Web Development Fundamentals</li></ul></div></div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h3 class="title">Projects</h3>
+
+    <article class="project">
+      <h4>Snap Event: Event Photo Distribution System</h4>
+      <p>An automated system where guests scan a QR code and receive their event photographs by email, with no manual sharing.</p>
+      <h5>What I did:</h5>
+      <ul>
+        <li>Implemented QR scan based guest identification and automated email delivery in Python</li>
+        <li>Designed it to process multiple guests at the same time for large events</li>
+        <li>Prepared and ran manual test cases for QR scanning, email delivery and error scenarios, and documented the defects found</li>
+      </ul>
+      <p class="stack">Python • QR Code Integration • Email Automation • 2026</p>
+    </article>
+
+    <article class="project">
+      <h4>Fake News Detection using Artificial Intelligence</h4>
+      <p>A machine learning model that classifies news articles as genuine or fake using Natural Language Processing.</p>
+      <h5>What I did:</h5>
+      <ul>
+        <li>Built the complete pipeline on my own: data preprocessing, feature extraction, model training and prediction</li>
+        <li>Used text classification algorithms to label articles as real or fake</li>
+      </ul>
+      <p class="stack">Python • Machine Learning • NLP • 2025 - 2026</p>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <h3 class="title">Education</h3>
+    <div class="edu">
+      <h4>B.Sc. Computer Science</h4>
+      <p>Government Arts College, Bharathidasan University, Tiruchirappalli</p>
+      <p>2026 | 66.55% (First Class)</p>
+    </div>
+    <div class="edu">
+      <h4>Higher Secondary Certificate (12th), State Board</h4>
+      <p>Government Higher Secondary School, Tamil Nadu</p>
+      <p>2023 | 77.8%</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <h3 class="title">Contact Me</h3>
+    <p class="intro">I'm open to Java Developer, SQL Developer and Software Tester opportunities. Send me a message.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:sathish.s230805@gmail.com">Email</a></li>
+      <li><a href="https://linkedin.com/in/sathish-s327" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="tel:+919360605474">+91 93606 05474</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sathish S. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
